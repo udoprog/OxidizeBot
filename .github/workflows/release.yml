@@ -30,7 +30,7 @@ jobs:
         - {os: windows-latest, method: msi}
         - {os: ubuntu-latest, method: deb}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
     - uses: udoprog/actions@kick
@@ -43,7 +43,7 @@ jobs:
     - run: kick zip --output dist
     - run: kick ${{matrix.method}} --output dist
       if: matrix.method
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: dist-${{matrix.os}}
         path: dist
@@ -53,11 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: udoprog/actions@kick
-    - uses: actions/download-artifact@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-macos-latest, path: dist}
-    - uses: actions/download-artifact@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-windows-latest, path: dist}
-    - uses: actions/download-artifact@v7
+    - uses: actions/download-artifact@v8
       with: {name: dist-ubuntu-latest, path: dist}
     - run: kick github-release --upload "dist/*" --github-action
       env:
