@@ -5,4 +5,4 @@ publish = false
 
 [dependencies]
 anyhow = { workspace = true }
-futures-cache = "0.10.3"
+futures-cache = "0.11.0"
